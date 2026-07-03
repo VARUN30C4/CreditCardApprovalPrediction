@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Analytics Dashboard</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='css/style.css') }}">
+
+<link rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+</head>
+
+<body>
+
+<nav class="navbar navbar-dark bg-primary shadow">
+
+<div class="container">
+
+<a href="/" class="navbar-brand fw-bold">
+
+<i class="bi bi-bank2"></i>
+
+Credit Card Approval Dashboard
+
+</a>
+
+<a href="/" class="btn btn-light">
+
+<i class="bi bi-house-fill"></i>
+
+Home
+
+</a>
+
+</div>
+
+</nav>
+
+<div class="container py-5">
+
+<h1 class="text-center mb-5">
+
+<i class="bi bi-speedometer2"></i>
+
+Analytics Dashboard
+
+</h1>
+
+<div class="row g-4">
+
+<div class="col-md-3">
+
+<div class="card text-center shadow">
+
+<div class="card-body">
+
+<h5>Total Applicants</h5>
+
+<h2 class="text-primary">
+
+{{ total }}
+
+</h2>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-md-3">
+
+<div class="card text-center shadow">
+
+<div class="card-body">
+
+<h5>Approved</h5>
+
+<h2 class="text-success">
+
+{{ approved }}
+
+</h2>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-md-3">
+
+<div class="card text-center shadow">
+
+<div class="card-body">
+
+<h5>Rejected</h5>
+
+<h2 class="text-danger">
+
+{{ rejected }}
+
+</h2>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-md-3">
+
+<div class="card text-center shadow">
+
+<div class="card-body">
+
+<h5>Approval Rate</h5>
+
+<h2 class="text-info">
+
+{{ approval_rate }}%
+
+</h2>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<hr class="my-5">
+
+<h2 class="text-center mb-4">
+
+<i class="bi bi-bar-chart-fill"></i>
+
+Dataset Analytics
+
+</h2>
+
+<div class="row">
+    <!-- ================= Charts ================= -->
+
+<div class="col-md-6 mb-4">
+
+<div class="card shadow h-100">
+
+<div class="card-header bg-primary text-white">
+
+<h5 class="mb-0">
+
+<i class="bi bi-gender-ambiguous"></i>
+
+Gender Distribution
+
+</h5>
+
+</div>
+
+<div class="card-body text-center">
+
+<img src="{{ url_for('static', filename='charts/gender.png') }}"
+class="img-fluid rounded">
+
+</div>
+
+</div>
+
+</div>
+
+<!-- Income -->
+
+<div class="col-md-6 mb-4">
+
+<div class="card shadow h-100">
+
+<div class="card-header bg-success text-white">
+
+<h5 class="mb-0">
+
+<i class="bi bi-cash-stack"></i>
+
+Income Distribution
+
+</h5>
+
+</div>
+
+<div class="card-body text-center">
+
+<img src="{{ url_for('static', filename='charts/income.png') }}"
+class="img-fluid rounded">
+
+</div>
+
+</div>
+
+</div>
+
+<!-- Education -->
+
+<div class="col-md-6 mb-4">
+
+<div class="card shadow h-100">
+
+<div class="card-header bg-warning text-dark">
+
+<h5 class="mb-0">
+
+<i class="bi bi-mortarboard-fill"></i>
+
+Education Distribution
+
+</h5>
+
+</div>
+
+<div class="card-body text-center">
+
+<img src="{{ url_for('static', filename='charts/education.png') }}"
+class="img-fluid rounded">
+
+</div>
+
+</div>
+
+</div>
+
+<!-- Occupation -->
+
+<div class="col-md-6 mb-4">
+
+<div class="card shadow h-100">
+
+<div class="card-header bg-info text-white">
+
+<h5 class="mb-0">
+
+<i class="bi bi-briefcase-fill"></i>
+
+Occupation Distribution
+
+</h5>
+
+</div>
+
+<div class="card-body text-center">
+
+<img src="{{ url_for('static', filename='charts/occupation.png') }}"
+class="img-fluid rounded">
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<hr class="my-5">
+
+<h2 class="text-center mb-4">
+
+<i class="bi bi-cpu-fill"></i>
+
+Machine Learning Model Comparison
+
+</h2>
+
+<div class="card shadow">
+
+<div class="card-body">
+
+<table class="table table-hover table-bordered align-middle">
+
+<thead class="table-dark">
+
+<tr>
+
+<th>Algorithm</th>
+
+<th>Accuracy</th>
+
+<th>Status</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+<tr class="table-success">
+
+<td>
+
+<i class="bi bi-award-fill text-warning"></i>
+
+Logistic Regression
+
+</td>
+
+<td>
+
+98.31%
+
+</td>
+
+<td>
+
+<span class="badge bg-success">
+
+Best Model
+
+</span>
+
+</td>
+
+</tr>
+
+<tr>
+
+<td>Decision Tree</td>
+
+<td>97.97%</td>
+
+<td>-</td>
+
+</tr>
+
+<tr>
+
+<td>Random Forest</td>
+
+<td>98.11%</td>
+
+<td>-</td>
+
+</tr>
+
+<tr>
+
+<td>XGBoost</td>
+
+<td>98.20%</td>
+
+<td>-</td>
+
+</tr>
+
+</tbody>
+
+</table>
+
+</div>
+
+</div>
+
+<hr class="my-5">
+<!-- ================= Project Summary ================= -->
+
+<div class="row">
+
+<div class="col-md-8">
+
+<div class="card shadow">
+
+<div class="card-header bg-primary text-white">
+
+<h4>
+
+<i class="bi bi-info-circle-fill"></i>
+
+Project Summary
+
+</h4>
+
+</div>
+
+<div class="card-body">
+
+<p>
+
+The Credit Card Approval Prediction System is an Artificial Intelligence
+and Machine Learning project developed using Python, Flask,
+Scikit-Learn, XGBoost and Bootstrap.
+
+</p>
+
+<p>
+
+The application predicts whether an applicant is eligible
+for a credit card by analyzing demographic and financial
+information.
+
+</p>
+
+<p>
+
+The project compares multiple Machine Learning algorithms
+and automatically selects the best performing model for
+prediction.
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-md-4">
+
+<div class="card shadow border-success">
+
+<div class="card-header bg-success text-white">
+
+<h4>
+
+<i class="bi bi-trophy-fill"></i>
+
+Best Model
+
+</h4>
+
+</div>
+
+<div class="card-body text-center">
+
+<h2 class="text-success">
+
+98.31%
+
+</h2>
+
+<h4>
+
+Logistic Regression
+
+</h4>
+
+<p>
+
+Highest Accuracy among all trained models.
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<hr class="my-5">
+
+<!-- ================= Developer ================= -->
+
+<div class="card shadow">
+
+<div class="card-header bg-dark text-white">
+
+<h3>
+
+<i class="bi bi-person-circle"></i>
+
+Developer Information
+
+</h3>
+
+</div>
+
+<div class="card-body">
+
+<div class="row">
+
+<div class="col-md-6">
+
+<table class="table table-bordered">
+
+<tr>
+
+<th>Name</th>
+
+<td>Vadlapudi Varun Kumar</td>
+
+</tr>
+
+<tr>
+
+<th>College</th>
+
+<td>NBKR Institute of Science & Technology</td>
+
+</tr>
+
+<tr>
+
+<th>Branch</th>
+
+<td>Artificial Intelligence & Data Science</td>
+
+</tr>
+
+<tr>
+
+<th>Year</th>
+
+<td>B.Tech (2023–2027)</td>
+
+</tr>
+
+</table>
+
+</div>
+
+<div class="col-md-6">
+
+<table class="table table-bordered">
+
+<tr>
+
+<th>Email</th>
+
+<td>
+
+varunkumarvadlapudi224@gmail.com
+
+</td>
+
+</tr>
+
+<tr>
+
+<th>GitHub</th>
+
+<td>
+
+<a href="https://github.com/VARUN30C4"
+target="_blank">
+
+github.com/VARUN30C4
+
+</a>
+
+</td>
+
+</tr>
+
+<tr>
+
+<th>Project</th>
+
+<td>
+
+Credit Card Approval Prediction
+
+</td>
+
+</tr>
+
+<tr>
+
+<th>Framework</th>
+
+<td>
+
+Flask + Bootstrap
+
+</td>
+
+</tr>
+
+</table>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- ================= Footer ================= -->
+
+<footer class="bg-primary text-white mt-5">
+
+<div class="container py-4">
+
+<div class="row">
+
+<div class="col-md-6">
+
+<h3>
+
+🏦 Credit Card Approval Prediction System
+
+</h3>
+
+<p>
+
+Machine Learning Based Banking Application
+
+</p>
+
+<p>
+
+Developed using Flask, Scikit-Learn,
+Random Forest and XGBoost.
+
+</p>
+
+</div>
+
+<div class="col-md-6 text-md-end">
+
+<h5>
+
+Developed By
+
+</h5>
+
+<p>
+
+Vadlapudi Varun Kumar
+
+</p>
+
+<p>
+
+Artificial Intelligence & Data Science
+
+</p>
+
+<p>
+
+NBKR Institute of Science & Technology
+
+</p>
+
+<p>
+
+© 2026 All Rights Reserved
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+
+</html>

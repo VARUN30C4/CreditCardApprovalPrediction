@@ -1,0 +1,248 @@
+/* ===========================================
+   CREDIT CARD APPROVAL PREDICTION SYSTEM
+   =========================================== */
+
+body{
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg,#eef4ff,#dbeafe);
+    min-height:100vh;
+}
+
+/* ================= Navbar ================= */
+
+.navbar{
+    box-shadow:0 4px 12px rgba(0,0,0,.15);
+}
+
+.navbar-brand{
+    font-size:1.4rem;
+    font-weight:bold;
+}
+
+.nav-link{
+    font-weight:500;
+    transition:.3s;
+}
+
+.nav-link:hover{
+    color:#ffe082 !important;
+}
+
+/* ================= Hero ================= */
+
+section.bg-primary{
+    background:linear-gradient(135deg,#0d6efd,#0a58ca)!important;
+}
+
+section.bg-primary h1{
+    font-weight:700;
+}
+
+section.bg-primary p{
+    font-size:1.15rem;
+}
+
+/* ================= Cards ================= */
+
+.card{
+    border:none;
+    border-radius:18px;
+    overflow:hidden;
+    transition:.35s;
+}
+
+.card:hover{
+    transform:translateY(-5px);
+    box-shadow:0 12px 28px rgba(0,0,0,.18);
+}
+
+.card-header{
+    font-size:1.2rem;
+    font-weight:bold;
+}
+
+/* ================= Labels ================= */
+
+.form-label{
+    font-weight:600;
+    color:#0d47a1;
+}
+
+/* ================= Inputs ================= */
+
+.form-control,
+.form-select{
+    border-radius:10px;
+    padding:12px;
+    border:1px solid #cfd8dc;
+}
+
+.form-control:focus,
+.form-select:focus{
+    border-color:#0d6efd;
+    box-shadow:0 0 10px rgba(13,110,253,.25);
+}
+
+/* ================= Button ================= */
+
+.btn-primary{
+
+    background:linear-gradient(135deg,#0d6efd,#0056d6);
+
+    border:none;
+
+    border-radius:30px;
+
+    padding:12px 40px;
+
+    font-size:18px;
+
+    font-weight:bold;
+
+    transition:.35s;
+
+}
+
+.btn-primary:hover{
+
+    transform:scale(1.05);
+
+    box-shadow:0 8px 20px rgba(13,110,253,.35);
+
+}
+
+/* ================= Tables ================= */
+
+.table{
+
+    margin-bottom:0;
+
+}
+
+.table th{
+
+    width:35%;
+
+    background:#f1f5f9;
+
+}
+
+.table td{
+
+    background:white;
+
+}
+
+/* ================= About Algorithm Boxes ================= */
+
+.border.rounded{
+
+    border-radius:15px !important;
+
+    transition:.3s;
+
+    background:#ffffff;
+
+}
+
+.border.rounded:hover{
+
+    background:#0d6efd;
+
+    color:white;
+
+    transform:translateY(-4px);
+
+}
+
+/* ================= Footer ================= */
+
+footer{
+
+    background:linear-gradient(135deg,#0d47a1,#1565c0);
+
+}
+
+footer h4{
+
+    font-weight:bold;
+
+}
+
+footer p{
+
+    margin-bottom:6px;
+
+}
+
+/* ================= Contact Links ================= */
+
+a{
+
+    text-decoration:none;
+
+}
+
+a:hover{
+
+    text-decoration:underline;
+
+}
+
+/* ================= Form Animation ================= */
+
+form{
+
+    animation:fadeIn .8s ease;
+
+}
+
+@keyframes fadeIn{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(20px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
+
+/* ================= Responsive ================= */
+
+@media(max-width:768px){
+
+.hero h1{
+
+font-size:2rem;
+
+}
+
+.navbar-brand{
+
+font-size:1.1rem;
+
+}
+
+.btn-primary{
+
+width:100%;
+
+}
+
+.card{
+
+margin-bottom:20px;
+
+}
+
+}
